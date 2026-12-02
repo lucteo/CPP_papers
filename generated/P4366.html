@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="mpark/wg21" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="dcterms.date" content="2026-09-29" />
+  <meta name="dcterms.date" content="2026-12-03" />
   <title>`serial_gate`: a first step towards non-local
 concurrency</title>
   <style>
@@ -430,14 +430,14 @@ code.sourceCode > span { display: inline; }
   <tr>
     <td>Document #:</td>
     <td>
-      P4366R0
+      P4366R1
       [<a href="https://wg21.link/P4366">Latest</a>]
       [<a href="https://wg21.link/P4366/status">Status</a>]
     </td>
   </tr>
   <tr>
     <td>Date:</td>
-    <td>2026-09-29</td>
+    <td>2026-12-03</td>
   </tr>
   <tr>
     <td style="vertical-align:top">Project:</td>
@@ -465,7 +465,8 @@ code.sourceCode > span { display: inline; }
 <ul>
 <li><a href="#changes" id="toc-changes"><span class="toc-section-number">1</span> Changes<span></span></a>
 <ul>
-<li><a href="#r0" id="toc-r0"><span class="toc-section-number">1.1</span> R0<span></span></a></li>
+<li><a href="#r1" id="toc-r1"><span class="toc-section-number">1.1</span> R1<span></span></a></li>
+<li><a href="#r0" id="toc-r0"><span class="toc-section-number">1.2</span> R0<span></span></a></li>
 </ul></li>
 <li><a href="#introduction" id="toc-introduction"><span class="toc-section-number">2</span> Introduction<span></span></a></li>
 <li><a href="#examples" id="toc-examples"><span class="toc-section-number">3</span> Examples<span></span></a>
@@ -512,11 +513,33 @@ scheduler?<span></span></a></li>
 </ul></li>
 <li><a href="#prior-art-and-implementation-experience" id="toc-prior-art-and-implementation-experience"><span class="toc-section-number">7</span> Prior art and implementation
 experience<span></span></a></li>
-<li><a href="#proposed-wording" id="toc-proposed-wording"><span class="toc-section-number">8</span> Proposed
-wording<span></span></a></li>
+<li><a href="#proposed-wording" id="toc-proposed-wording"><span class="toc-section-number">8</span> Proposed wording<span></span></a>
+<ul>
+<li><a href="#header-version-synopsis-version.syn" id="toc-header-version-synopsis-version.syn"><span class="toc-section-number">8.1</span> Header
+<code class="sourceCode cpp"><span class="op">&lt;</span>version<span class="op">&gt;</span></code>
+synopsis <span>17.3.2
+<span>[version.syn]</span></span><span></span></a></li>
+<li><a href="#header-execution-synopsis-execution.syn" id="toc-header-execution-synopsis-execution.syn"><span class="toc-section-number">8.2</span> Header
+<code class="sourceCode cpp"><span class="op">&lt;</span>execution<span class="op">&gt;</span></code>
+synopsis [execution.syn]<span></span></a></li>
+<li><a href="#gates-exec.gates" id="toc-gates-exec.gates"><span class="toc-section-number">8.3</span> Gates
+[exec.gates]<span></span></a>
+<ul>
+<li><a href="#general-exec.gates.general" id="toc-general-exec.gates.general"><span class="toc-section-number">8.3.1</span> General
+[exec.gates.general]<span></span></a></li>
+<li><a href="#class-busy_error-exec.gates.busy" id="toc-class-busy_error-exec.gates.busy"><span class="toc-section-number">8.3.2</span> Class
+<code class="sourceCode cpp">busy_error</code>
+[exec.gates.busy]<span></span></a></li>
+<li><a href="#class-serial_gate-exec.gates.serial" id="toc-class-serial_gate-exec.gates.serial"><span class="toc-section-number">8.3.3</span> Class
+<code class="sourceCode cpp">serial_gate</code>
+[exec.gates.serial]<span></span></a></li>
+</ul></li>
+</ul></li>
 <li><a href="#polls" id="toc-polls"><span class="toc-section-number">9</span> Polls<span></span></a>
 <ul>
 <li><a href="#sg1-brno-2026-for-p4215r0" id="toc-sg1-brno-2026-for-p4215r0"><span class="toc-section-number">9.1</span> SG1, Brno 2026, for <span class="citation" data-cites="P4215R0"><span>[P4215R0]</span></span><span></span></a></li>
+<li><a href="#sg1-buzios-2026" id="toc-sg1-buzios-2026"><span class="toc-section-number">9.2</span> SG1, Buzios
+2026<span></span></a></li>
 </ul></li>
 <li><a href="#acknowledgements" id="toc-acknowledgements"><span class="toc-section-number">10</span>
 Acknowledgements<span></span></a></li>
@@ -559,7 +582,17 @@ proposes
 widely used legacy synchronization primitive, adding such a primitive
 provides an important first step.</p>
 <h1 data-number="1" id="changes"><span class="header-section-number">1</span> Changes<a href="#changes" class="self-link"></a></h1>
-<h2 data-number="1.1" id="r0"><span class="header-section-number">1.1</span> R0<a href="#r0" class="self-link"></a></h2>
+<h2 data-number="1.1" id="r1"><span class="header-section-number">1.1</span> R1<a href="#r1" class="self-link"></a></h2>
+<ul>
+<li>Clarify terminology used in the paper.</li>
+<li>Add
+<code class="sourceCode cpp"><span class="kw">noexcept</span></code>
+to
+<code class="sourceCode cpp">serial_gate</code>
+constructor.</li>
+<li>Add wording.</li>
+</ul>
+<h2 data-number="1.2" id="r0"><span class="header-section-number">1.2</span> R0<a href="#r0" class="self-link"></a></h2>
 <ul>
 <li>Initial revision of the paper.</li>
 <li>Incorporated feedback from SG1 following <span class="citation" data-cites="P4215R0"><a href="https://wg21.link/p4215r0" role="doc-biblioref">[P4215R0]</a></span>, primarily by splitting
@@ -874,10 +907,10 @@ capability:</p>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  std<span class="op">::</span>execution<span class="op">::</span>spawn<span class="op">(</span>std<span class="op">::</span>move<span class="op">(</span>handle_error<span class="op">)</span>, scope<span class="op">.</span>get_token<span class="op">())</span>;</span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 
-<p>If work is already admitted to the gate,
-<code class="sourceCode cpp">gate<span class="op">.</span>try_acquire<span class="op">()</span></code>
-completes with
-<code class="sourceCode cpp">busy_error</code>
+<p>If the gate is occupied when the
+<code class="sourceCode cpp">try_acquire<span class="op">()</span></code>
+acquisition attempts admission, the acquisition completes with
+<code class="sourceCode cpp">set_error<span class="op">(</span>busy_error<span class="op">{})</span></code>
 , and the protected work is not executed.</p>
 <h1 data-number="4" id="api"><span class="header-section-number">4</span> API<a href="#api" class="self-link"></a></h1>
 <p>We propose adding the following API to
@@ -889,7 +922,7 @@ completes with
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">/// A gate that allows maximum one work item to be executed at a time.</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> serial_gate <span class="op">{</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  serial_gate<span class="op">()</span>;</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  serial_gate<span class="op">()</span>  <span class="kw">noexcept</span>;</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">~</span>serial_gate<span class="op">()</span>;</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  serial_gate<span class="op">(</span><span class="kw">const</span> serial_gate<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span>;</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  serial_gate<span class="op">(</span>serial_gate<span class="op">&amp;&amp;)</span>      <span class="op">=</span> <span class="kw">delete</span>;</span>
@@ -899,7 +932,7 @@ completes with
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">/// Returns an enter-scope sender that tries to execute protected work through `*this`.</span></span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">///</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">/// If the gate cannot be reserved immediately, the enter scope completes with</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">/// If the acquisition cannot be admitted during `start` without queueing, it completes with</span></span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">/// `set_error(busy_error{})`; otherwise it behaves like acquire().</span></span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  std<span class="op">::</span>execution<span class="op">::</span>enter_scope_sender <span class="kw">auto</span> try_acquire<span class="op">()</span> <span class="kw">noexcept</span>;</span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span>;</span></code></pre></div>
@@ -908,14 +941,33 @@ completes with
 <code class="sourceCode cpp">serial_gate</code>
 provides these synchronization guarantees:</p>
 <ul>
-<li>completion/release of one admitted work item synchronizes with
-admission/start of the next;</li>
+<li>release of the gate synchronizes with admission of the next
+acquisition;</li>
 <li>a successful
 <code class="sourceCode cpp">try_acquire<span class="op">()</span></code>
 has the same synchronization guarantee;</li>
 <li>a failed
 <code class="sourceCode cpp">try_acquire<span class="op">()</span></code>
 establishes no synchronization.</li>
+</ul>
+<p>Terminology:</p>
+<ul>
+<li><strong>Acquisition</strong> is the operation obtained by connecting
+the sender returned by
+<code class="sourceCode cpp">acquire<span class="op">()</span></code>
+or
+<code class="sourceCode cpp">try_acquire<span class="op">()</span></code>
+. When started, it attempts to gain exclusive use of the gate. If it
+succeeds, it completes with an exit scope sender.</li>
+<li><strong>Admission</strong> is the event at which an acquisition
+gains exclusive use of the gate.</li>
+<li><strong>Reserved</strong> means an admitted acquisition holds the
+gate.</li>
+<li>The gate is <strong>occupied</strong> from admission until the exit
+scope operation <em>releases</em> it. This includes any time before the
+protected work starts.</li>
+<li><strong>Immediately</strong>, when describing admission, means
+“during start, without queueing”.</li>
 </ul>
 <h1 data-number="5" id="design-space-discussions"><span class="header-section-number">5</span> Design-space discussions<a href="#design-space-discussions" class="self-link"></a></h1>
 <h2 data-number="5.1" id="using-asynchronous-scopes"><span class="header-section-number">5.1</span> Using asynchronous scopes<a href="#using-asynchronous-scopes" class="self-link"></a></h2>
@@ -964,51 +1016,43 @@ schema.</p>
 . That would be problematic: it would add a work item to the scope
 without anyone tracking its lifetime, introducing safety issues.</p>
 <h2 data-number="5.2" id="admission-and-cancellation"><span class="header-section-number">5.2</span> Admission and cancellation<a href="#admission-and-cancellation" class="self-link"></a></h2>
-<p>When an acquire operation is started, the gate either admits it
-immediately or registers it as a waiting operation. A waiting operation
-does not occupy the gate until it is admitted. From the perspective of
-work executed in a serial gate, we say that the gate is acquired while
-the work is running and released immediately after the work
-completes.</p>
-<p>Once an operation has been admitted, the gate remains occupied until
-the exit sender produced by the admission operation completes. This
-remains true if the protected work completes with
+<p>When an
+<code class="sourceCode cpp">acquire<span class="op">()</span></code>
+acquisition is started, the gate either admits it immediately or queues
+it. The gate is occupied from admission until the exit scope operation
+releases it. With
+<code class="sourceCode cpp">within</code>
+, the exit scope operation runs after the protected work completes,
+whether it completes with
 <code class="sourceCode cpp">set_value</code>
 ,
 <code class="sourceCode cpp">set_error</code>
 , or
 <code class="sourceCode cpp">set_stopped</code>
 .</p>
-<p>If an admitted operation completes with
+<p>By design, a stop request leaves a waiting acquisition queued. Once
+the acquisition is admitted, the protected work may observe the stop
+request and complete with
 <code class="sourceCode cpp">set_stopped</code>
-, it has no effect on follow-up admitted items.</p>
-<p>A waiting operation will eventually be admitted to the gate; there is
-no way to cancel the admission. Once the operation runs, it can detect
-cancellation and complete immediately, but this still requires the
-operation to be admitted to the gate.</p>
-<p>This design intentionally does not cancel waiting acquisitions.
-Consequently, canceling an operation does not remove it from the gate’s
-waiting set, and shutdown may have to admit canceled operations before
+. Shutdown may therefore still have to drain waiting acquisitions before
 the gate can be destroyed.</p>
 <h2 data-number="5.3" id="speculative-execution"><span class="header-section-number">5.3</span> Speculative execution<a href="#speculative-execution" class="self-link"></a></h2>
 <p>As with the classic
 <code class="sourceCode cpp">try_lock</code>
 facility, gates can support speculative execution. Sometimes an
-operation is useful only if it can start immediately. If the non-local
-constraint would force the operation to wait, the program may prefer to
-skip that operation and continue with other work.</p>
+operation is useful only if its acquisition can be admitted without
+queueing. If the non-local constraint would force the operation to wait,
+the program may prefer to skip that operation and continue with other
+work.</p>
 <p>To handle this case, we envision
 <code class="sourceCode cpp">try_acquire<span class="op">()</span></code>
-. When started,
-<code class="sourceCode cpp">try_acquire<span class="op">()</span></code>
-attempts to reserve the gate without registering the operation as a
-waiter. If the reservation cannot be made immediately, it completes with
+: such an acquisition attempts admission during
+<code class="sourceCode cpp">start</code>
+without joining the queue. On failure, it completes with
 <code class="sourceCode cpp">set_error<span class="op">(</span>busy_error<span class="op">{})</span></code>
-. On success, it has the same semantics as
+. On admission, it behaves like an
 <code class="sourceCode cpp">acquire<span class="op">()</span></code>
-.
-<code class="sourceCode cpp">try_acquire<span class="op">()</span></code>
-either admits the work immediately or fails.</p>
+acquisition.</p>
 <p>An alternative considered here was to send a
 <code class="sourceCode cpp">set_stopped<span class="op">()</span></code>
 signal instead of
@@ -1035,7 +1079,8 @@ we know that it is required.</p>
 fits their customer base.</p>
 <h2 data-number="5.5" id="no-implicit-scheduler-transition"><span class="header-section-number">5.5</span> No implicit scheduler
 transition<a href="#no-implicit-scheduler-transition" class="self-link"></a></h2>
-<p>One question that arises is where an admitted operation is started. A
+<p>One question that arises is where protected work starts after
+admission. A
 <code class="sourceCode cpp">serial_gate</code>
 intentionally does not combine admission policy with execution-resource
 selection and therefore introduces no implicit scheduler transition.</p>
@@ -1086,8 +1131,8 @@ scheduler, that is a separate transition:</p>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    within<span class="op">(</span>gate<span class="op">.</span>acquire<span class="op">()</span>, starts_on<span class="op">(</span>inside_scheduler, work<span class="op">))</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> continues_on<span class="op">(</span>outside_scheduler<span class="op">)</span>;</span></code></pre></div>
 
-<p>When one protected operation completes, releasing the gate may
-immediately admit another queued operation. Consequently, if
+<p>The exit scope operation may admit a waiting acquisition as part of
+releasing the gate. Consequently, if
 <code class="sourceCode cpp">work1</code>
 completes on a particular execution resource, the gate may start a
 queued
@@ -1249,14 +1294,558 @@ supports both manual acquisition and
 <code class="sourceCode cpp">serial_gate</code>
 is available in <a href="https://github.com/bemanproject/gates">beman.gates</a>.</p>
 <h1 data-number="8" id="proposed-wording"><span class="header-section-number">8</span> Proposed wording<a href="#proposed-wording" class="self-link"></a></h1>
-<p>TODO</p>
+<p><span class="ednote" style="color: #0000ff">[ Editor&#39;s note: This
+paper depends on the wording of <span class="citation" data-cites="P3955R2"><a href="#ref-P3955R2" role="doc-biblioref"><strong>P3955R2?</strong></a></span> ]</span></p>
+<h2 data-number="8.1" id="header-version-synopsis-version.syn"><span class="header-section-number">8.1</span> Header
+<code class="sourceCode cpp"><span class="op">&lt;</span>version<span class="op">&gt;</span></code>
+synopsis <span>17.3.2
+<a href="https://wg21.link/version.syn">[version.syn]</a></span><a href="#header-version-synopsis-version.syn" class="self-link"></a></h2>
+
+<div class="sourceCode" id="cb11"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define __cpp_lib_serial_gate </span><em>&lt;editor supplied value&gt;</em><span class="pp"> </span><span class="co">// also in &lt;execution&gt;</span></span></code></pre></div>
+
+<h2 data-number="8.2" id="header-execution-synopsis-execution.syn"><span class="header-section-number">8.2</span> Header
+<code class="sourceCode cpp"><span class="op">&lt;</span>execution<span class="op">&gt;</span></code>
+synopsis [execution.syn]<a href="#header-execution-synopsis-execution.syn" class="self-link"></a></h2>
+<p><span class="ednote" style="color: #0000ff">[ Editor&#39;s note: Add the
+following at the end of
+<code class="sourceCode default">namespace std::execution</code>
+: ]</span></p>
+<div class="add" style="color: #006e28">
+
+
+<div class="sourceCode" id="cb12"><pre class="sourceCode default cpp"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>// [exec.gates] Gates</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>struct busy_error;</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>struct serial_gate;</span></code></pre></div>
+
+
+</div>
+<p><span class="ednote" style="color: #0000ff">[ Editor&#39;s note: All the
+wording that follows is additive: ]</span></p>
+<h2 data-number="8.3" id="gates-exec.gates"><span class="header-section-number">8.3</span> Gates [exec.gates]<a href="#gates-exec.gates" class="self-link"></a></h2>
+<p><span class="marginalizedparent"><a class="marginalized">1</a></span>
+Subclause <a href="https://wg21.link/exec.gates">[exec.gates]</a>
+specifies utility classes for expressing non-local concurrency
+constraints.</p>
+<h3 data-number="8.3.1" id="general-exec.gates.general"><span class="header-section-number">8.3.1</span> General
+[exec.gates.general]<a href="#general-exec.gates.general" class="self-link"></a></h3>
+<p><span class="marginalizedparent"><a class="marginalized">1</a></span>
+A <em>gate type</em> is a type specified as such in <a href="https://wg21.link/exec.gates">[exec.gates]</a>. The specification
+of each gate type identifies one or more of its member functions as
+<em>acquire functions</em>.</p>
+<p><span class="marginalizedparent"><a class="marginalized">2</a></span>
+If
+<code class="sourceCode cpp">Sndr</code>
+is the return type of an acquire function, then:</p>
+<ul>
+<li>
+<code class="sourceCode cpp">enter_scope_sender_in<span class="op">&lt;</span>Sndr, E<span class="op">&gt;</span></code>
+is modeled for every environment type
+<code class="sourceCode cpp">E</code>
+; and</li>
+<li>
+<code class="sourceCode cpp">exit_scope_sender_in<span class="op">&lt;</span>exit_scope_sender_of_t<span class="op">&lt;</span>Sndr, E<span class="op">&gt;</span>, E2<span class="op">&gt;</span></code>
+is modeled for every pair of environment types
+<code class="sourceCode cpp">E</code>
+and
+<code class="sourceCode cpp">E2</code>
+.</li>
+</ul>
+<p><span class="marginalizedparent"><a class="marginalized">3</a></span>
+Let
+<code class="sourceCode cpp">g</code>
+be an object of a gate type. Each asynchronous operation created by
+connecting the sender returned by a call to an acquire function on
+<code class="sourceCode cpp">g</code>
+to a receiver has an exposition-only <em>acquire identifier</em>. No two
+distinct such operations on
+<code class="sourceCode cpp">g</code>
+have the same acquire identifier.</p>
+<p><span class="marginalizedparent"><a class="marginalized">4</a></span>
+This subclause makes use of the following exposition-only operations:
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+,
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+,
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+,
+<code class="sourceCode cpp"><em>GATE-AFTER-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+, and
+<code class="sourceCode cpp"><em>GATE-AFTER-ADMIT</em><span class="op">(</span>g,</code>
+<em>P</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+, where <em>id</em> is an acquire identifier and <em>P</em> is a set of
+acquire identifiers. The
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em></code>
+,
+<code class="sourceCode cpp"><em>GATE-ADMIT</em></code>
+, and
+<code class="sourceCode cpp"><em>GATE-RELEASE</em></code>
+operations mark events in the lifetime of a gate request; the
+synchronization rules below refer to these events. The
+<code class="sourceCode cpp"><em>GATE-AFTER-ACQUIRE</em></code>
+and
+<code class="sourceCode cpp"><em>GATE-AFTER-ADMIT</em></code>
+operations specify the actions that follow acquisition and admission,
+respectively.</p>
+<p><span class="marginalizedparent"><a class="marginalized">5</a></span>
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+can succeed or fail.</p>
+<p><span class="marginalizedparent"><a class="marginalized">6</a></span>
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+returns a possibly empty set of acquire identifiers that does not
+contain <em>id</em>.</p>
+<p><span class="marginalizedparent"><a class="marginalized">7</a></span>
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+,
+<code class="sourceCode cpp"><em>GATE-AFTER-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+, and
+<code class="sourceCode cpp"><em>GATE-AFTER-ADMIT</em><span class="op">(</span>g,</code>
+<em>P</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+produce no result.</p>
+<p><span class="marginalizedparent"><a class="marginalized">8</a></span>
+Let
+<code class="sourceCode cpp">enter_sndr</code>
+be a sender returned by a call to an acquire function on
+<code class="sourceCode cpp">g</code>
+. Let
+<code class="sourceCode cpp">enter_op</code>
+be the operation state obtained by connecting
+<code class="sourceCode cpp">enter_sndr</code>
+to a receiver. Let <em>id</em> be the acquire identifier of the
+asynchronous operation associated with
+<code class="sourceCode cpp">enter_op</code>
+. If
+<code class="sourceCode cpp">enter_op</code>
+is started, then:</p>
+<ul>
+<li><p><span class="marginalizedparent"><a class="marginalized">(8.1)</a></span> If
+the asynchronous operation associated with
+<code class="sourceCode cpp">enter_op</code>
+completes successfully, then:</p>
+<ul>
+<li><span class="marginalizedparent"><a class="marginalized">(8.1.1)</a></span>
+Let
+<code class="sourceCode cpp">exit_sndr</code>
+be its result datum.</li>
+<li><span class="marginalizedparent"><a class="marginalized">(8.1.2)</a></span>
+The program is ill-formed, no diagnostic required, unless exactly one
+connection is made using
+<code class="sourceCode cpp">exit_sndr</code>
+or a sender obtained from it by moving or copying. Let
+<code class="sourceCode cpp">exit_op</code>
+be the resulting operation state.</li>
+<li><span class="marginalizedparent"><a class="marginalized">(8.1.3)</a></span>
+The program is ill-formed, no diagnostic required, if
+<code class="sourceCode cpp">exit_op</code>
+is not eventually started.</li>
+</ul></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(8.2)</a></span>
+Starting
+<code class="sourceCode cpp">enter_op</code>
+performs
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+and then performs
+<code class="sourceCode cpp"><em>GATE-AFTER-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+.</p></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(8.3)</a></span> The
+asynchronous operation associated with
+<code class="sourceCode cpp">enter_op</code>
+completes successfully if and only if
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+succeeds. If it completes successfully,
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+happens before its value completion operation.</p></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(8.4)</a></span> If
+an operation state
+<code class="sourceCode cpp">exit_op</code>
+is obtained as specified in 8.1.2, starting
+<code class="sourceCode cpp">exit_op</code>
+has the following effects, in order:</p>
+<ul>
+<li><span class="marginalizedparent"><a class="marginalized">(8.4.1)</a></span>
+Performs
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+; let <em>P</em> be the returned set.</li>
+<li><span class="marginalizedparent"><a class="marginalized">(8.4.2)</a></span>
+Performs
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(</span>g,</code>
+<em>id2</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+for all <em>id2</em> in <em>P</em>.</li>
+<li><span class="marginalizedparent"><a class="marginalized">(8.4.3)</a></span>
+Performs
+<code class="sourceCode cpp"><em>GATE-AFTER-ADMIT</em><span class="op">(</span>g,</code>
+<em>P</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+.</li>
+<li><span class="marginalizedparent"><a class="marginalized">(8.4.4)</a></span>
+Executes a value completion operation with an empty set of result datums
+for the asynchronous operation associated with
+<code class="sourceCode cpp">exit_op</code>
+.</li>
+</ul></li>
+</ul>
+<p><span class="marginalizedparent"><a class="marginalized">9</a></span>
+For a given gate
+<code class="sourceCode cpp">g</code>
+and acquire identifier <em>id</em>, if
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+succeeds, then
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+and
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+each eventually occur exactly once. Otherwise, neither operation
+occurs.</p>
+<p><span class="marginalizedparent"><a class="marginalized">10</a></span> For
+purposes of determining the existence of a data race,
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em></code>
+,
+<code class="sourceCode cpp"><em>GATE-ADMIT</em></code>
+, and
+<code class="sourceCode cpp"><em>GATE-RELEASE</em></code>
+behave as atomic operations (<span>6.10.2
+<a href="https://wg21.link/intro.multithread">[intro.multithread]</a></span>).
+These operations on the same object
+<code class="sourceCode cpp">g</code>
+appear to occur in a single total order.</p>
+<p><span class="marginalizedparent"><a class="marginalized">11</a></span> If
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+returns a nonempty set <em>P</em>, let <em>A</em> be the last
+<code class="sourceCode cpp"><em>GATE-ADMIT</em></code>
+performed for <em>P</em> as specified in 8.4.2. In the total order for
+<code class="sourceCode cpp">g</code>
+, neither another
+<code class="sourceCode cpp"><em>GATE-RELEASE</em></code>
+nor a
+<code class="sourceCode cpp"><em>GATE-ADMIT</em></code>
+for an identifier outside <em>P</em> occurs between that release and
+<em>A</em>.</p>
+<p><span class="marginalizedparent"><a class="marginalized">12</a></span> If
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+succeeds, it happens before
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+, which happens before
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+.</p>
+<p><span class="marginalizedparent"><a class="marginalized">13</a></span>
+<code class="sourceCode cpp"><em>GATE-RELEASE</em></code>
+on
+<code class="sourceCode cpp">g</code>
+synchronizes with the next
+<code class="sourceCode cpp"><em>GATE-ADMIT</em></code>
+in the total order for
+<code class="sourceCode cpp">g</code>
+, if any.</p>
+<p><span class="marginalizedparent"><a class="marginalized">14</a></span> At a
+point in the total order for
+<code class="sourceCode cpp">g</code>
+, the gate is in the <em>empty</em> state if and only if every
+successful
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+preceding that point has a corresponding
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+preceding that point.</p>
+<h3 data-number="8.3.2" id="class-busy_error-exec.gates.busy"><span class="header-section-number">8.3.2</span> Class
+<code class="sourceCode cpp">busy_error</code>
+[exec.gates.busy]<a href="#class-busy_error-exec.gates.busy" class="self-link"></a></h3>
+
+<div class="sourceCode" id="cb13"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> std<span class="op">::</span>execution <span class="op">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">struct</span> busy_error <span class="op">:</span> <span class="kw">public</span> exception <span class="op">{}</span>;</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+
+<p><span class="marginalizedparent"><a class="marginalized">1</a></span>
+The class
+<code class="sourceCode cpp">busy_error</code>
+defines the type of objects used to report that a gate acquisition
+failed because the gate was busy.</p>
+<h3 data-number="8.3.3" id="class-serial_gate-exec.gates.serial"><span class="header-section-number">8.3.3</span> Class
+<code class="sourceCode cpp">serial_gate</code>
+[exec.gates.serial]<a href="#class-serial_gate-exec.gates.serial" class="self-link"></a></h3>
+<p><span class="marginalizedparent"><a class="marginalized">1</a></span>
+An object of type
+<code class="sourceCode cpp">serial_gate</code>
+provides mutual exclusion for work admitted through it.</p>
+<p><span class="marginalizedparent"><a class="marginalized">2</a></span>
+<code class="sourceCode cpp">serial_gate</code>
+is a gate type (<a href="https://wg21.link/exec.gates.general">[exec.gates.general]</a>).
+Its acquire functions are
+<code class="sourceCode cpp">acquire</code>
+and
+<code class="sourceCode cpp">try_acquire</code>
+.</p>
+<p><span class="marginalizedparent"><a class="marginalized">3</a></span>
+Let
+<code class="sourceCode cpp">g</code>
+be an object of type
+<code class="sourceCode cpp">serial_gate</code>
+. Then:</p>
+<ul>
+<li><p><span class="marginalizedparent"><a class="marginalized">(3.1)</a></span> At
+any point in the total order for
+<code class="sourceCode cpp">g</code>
+, there is at most one acquire identifier <em>id</em> for which
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+precedes that point and
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+does not.</p></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(3.2)</a></span> For
+a
+<code class="sourceCode cpp"><em>GATE-RELEASE</em><span class="op">(</span>g,</code>
+<em>id1</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+, let <em>W</em> be the set of acquire identifiers <em>id2</em> for
+which, immediately before the release in the total order for
+<code class="sourceCode cpp">g</code>
+,
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id2</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+has succeeded and
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(</span>g,</code>
+<em>id2</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+has yet to occur. The release returns the empty set if <em>W</em> is
+empty, and a subset of <em>W</em> containing exactly one element
+otherwise.</p></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(3.3)</a></span> For
+a set <em>P</em> of acquire identifiers,
+<code class="sourceCode cpp"><em>GATE-AFTER-ADMIT</em><span class="op">(</span>g,</code>
+<em>P</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+executes the value completion operation of each asynchronous operation
+in which
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(</span>g,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+was performed for some <em>id</em> in <em>P</em>.</p></li>
+</ul>
+
+<div class="sourceCode" id="cb14"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> std<span class="op">::</span>execution <span class="op">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">struct</span> serial_gate <span class="op">{</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    serial_gate<span class="op">()</span> <span class="kw">noexcept</span>;</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    serial_gate<span class="op">(</span>serial_gate<span class="op">&amp;&amp;)</span> <span class="op">=</span> <span class="kw">delete</span>;</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">~</span>serial_gate<span class="op">()</span>;</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    enter_scope_sender <span class="kw">auto</span> acquire<span class="op">()</span> <span class="kw">noexcept</span>;</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    enter_scope_sender <span class="kw">auto</span> try_acquire<span class="op">()</span> <span class="kw">noexcept</span>;</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span>;</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+
+
+<div class="sourceCode" id="cb15"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>serial_gate<span class="op">::</span>serial_gate<span class="op">()</span> <span class="kw">noexcept</span>;</span></code></pre></div>
+
+<p><span class="marginalizedparent"><a class="marginalized">4</a></span>
+<em>Postconditions</em>: The gate is in the <em>empty</em> state.</p>
+
+<div class="sourceCode" id="cb16"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>serial_gate<span class="op">::~</span>serial_gate<span class="op">()</span>;</span></code></pre></div>
+
+<p><span class="marginalizedparent"><a class="marginalized">5</a></span>
+<em>Effects</em>: If the gate is not in the <em>empty</em> state,
+invokes
+<code class="sourceCode cpp">terminate</code>
+(<span>14.6.2
+<a href="https://wg21.link/except.terminate">[except.terminate]</a></span>).
+Otherwise, has no effects.</p>
+
+<div class="sourceCode" id="cb17"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>enter_scope_sender <span class="kw">auto</span> serial_gate<span class="op">::</span>acquire<span class="op">()</span> <span class="kw">noexcept</span>;</span></code></pre></div>
+
+<p><span class="marginalizedparent"><a class="marginalized">6</a></span>
+<em>Returns</em>: A prvalue
+<code class="sourceCode cpp">sndr</code>
+such that:</p>
+<ul>
+<li><p><span class="marginalizedparent"><a class="marginalized">(6.1)</a></span> If
+<code class="sourceCode cpp">sndr</code>
+is connected to a receiver and the resulting operation state is started,
+then:</p>
+<ul>
+<li><p><span class="marginalizedparent"><a class="marginalized">(6.1.1)</a></span>
+Let <em>id</em> be the acquire identifier of the asynchronous operation
+associated with the resulting operation state.</p></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(6.1.2)</a></span>
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+succeeds.</p></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(6.1.3)</a></span> If
+<code class="sourceCode cpp"><span class="op">*</span><span class="kw">this</span></code>
+is not in the <em>empty</em> state immediately before
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+in the total order for
+<code class="sourceCode cpp"><span class="op">*</span><span class="kw">this</span></code>
+, then
+<code class="sourceCode cpp"><em>GATE-AFTER-ACQUIRE</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+has no effects. Otherwise, it performs the following operations in
+order:</p>
+<ul>
+<li>
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+;</li>
+<li>
+<code class="sourceCode cpp"><em>GATE-AFTER-ADMIT</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>P</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+, where <em>P</em> is the set containing only <em>id</em>.</li>
+</ul></li>
+</ul></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(6.2)</a></span> For
+any type
+<code class="sourceCode cpp">E</code>
+,
+<code class="sourceCode cpp">completion_signatures_of_t<span class="op">&lt;</span><span class="kw">decltype</span><span class="op">(</span>sndr<span class="op">)</span>, E<span class="op">&gt;</span></code>
+denotes
+<code class="sourceCode cpp">completion_signatures<span class="op">&lt;</span>set_value_t<span class="op">(</span>ExitSndr<span class="op">)&gt;</span></code>
+, where
+<code class="sourceCode cpp">ExitSndr</code>
+is an unspecified type.</p></li>
+</ul>
+
+<div class="sourceCode" id="cb18"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>enter_scope_sender <span class="kw">auto</span> serial_gate<span class="op">::</span>try_acquire<span class="op">()</span> <span class="kw">noexcept</span>;</span></code></pre></div>
+
+<p><span class="marginalizedparent"><a class="marginalized">7</a></span>
+<em>Returns</em>: A prvalue
+<code class="sourceCode cpp">sndr</code>
+such that:</p>
+<ul>
+<li><p><span class="marginalizedparent"><a class="marginalized">(7.1)</a></span> If
+<code class="sourceCode cpp">sndr</code>
+is connected to a receiver and the resulting operation state is started,
+then:</p>
+<ul>
+<li><p><span class="marginalizedparent"><a class="marginalized">(7.1.1)</a></span>
+Let <em>id</em> be the acquire identifier of the asynchronous operation
+associated with the resulting operation state.</p></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(7.1.2)</a></span> If
+<code class="sourceCode cpp"><span class="op">*</span><span class="kw">this</span></code>
+is not in the <em>empty</em> state immediately before
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+in the total order for
+<code class="sourceCode cpp"><span class="op">*</span><span class="kw">this</span></code>
+, then:</p>
+<ul>
+<li>
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+fails;</li>
+<li>
+<code class="sourceCode cpp"><em>GATE-AFTER-ACQUIRE</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+executes an error completion operation for that asynchronous operation
+with a
+<code class="sourceCode cpp">busy_error</code>
+object as its result datum.</li>
+</ul></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(7.1.3)</a></span>
+Otherwise:</p>
+<ul>
+<li>
+<code class="sourceCode cpp"><em>GATE-ACQUIRE</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+succeeds;</li>
+<li>
+<code class="sourceCode cpp"><em>GATE-AFTER-ACQUIRE</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+performs
+<code class="sourceCode cpp"><em>GATE-ADMIT</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>id</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+followed by
+<code class="sourceCode cpp"><em>GATE-AFTER-ADMIT</em><span class="op">(*</span><span class="kw">this</span>,</code>
+<em>P</em>
+<code class="sourceCode cpp"><span class="op">)</span></code>
+, where <em>P</em> is the set containing only <em>id</em>.</li>
+</ul></li>
+</ul></li>
+<li><p><span class="marginalizedparent"><a class="marginalized">(7.2)</a></span> For
+any type
+<code class="sourceCode cpp">E</code>
+,
+<code class="sourceCode cpp">completion_signatures_of_t<span class="op">&lt;</span><span class="kw">decltype</span><span class="op">(</span>sndr<span class="op">)</span>, E<span class="op">&gt;</span></code>
+denotes
+<code class="sourceCode cpp">completion_signatures<span class="op">&lt;</span>set_value_t<span class="op">(</span>ExitSndr<span class="op">)</span>, set_error_t<span class="op">(</span>busy_error<span class="op">)&gt;</span></code>
+, where
+<code class="sourceCode cpp">ExitSndr</code>
+is an unspecified type.</p></li>
+</ul>
 <h1 data-number="9" id="polls"><span class="header-section-number">9</span> Polls<a href="#polls" class="self-link"></a></h1>
 <h2 data-number="9.1" id="sg1-brno-2026-for-p4215r0"><span class="header-section-number">9.1</span> SG1, Brno 2026, for <span class="citation" data-cites="P4215R0"><a href="https://wg21.link/p4215r0" role="doc-biblioref">[P4215R0]</a></span><a href="#sg1-brno-2026-for-p4215r0" class="self-link"></a></h2>
 <p>Poll: SG1 likes the design direction of <span class="citation" data-cites="P4215R0"><a href="https://wg21.link/p4215r0" role="doc-biblioref">[P4215R0]</a></span> and considers the gate
 facilities important for C++29.</p>
 
-<div class="sourceCode" id="cb11"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>| SF | F | N | A | SA |</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>| 11 | 0 | 0 | 0 | 0  |</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>| SF | F | N | A | SA |</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>| 11 | 0 | 0 | 0 | 0  |</span></code></pre></div>
+
+<h2 data-number="9.2" id="sg1-buzios-2026"><span class="header-section-number">9.2</span> SG1, Buzios 2026<a href="#sg1-buzios-2026" class="self-link"></a></h2>
+<p>Poll: SG1 approves P4366R0 design direction of
+<code class="sourceCode cpp">serial_gate</code>
+as described in the design-space discussions of R0, including the
+non-cancellable acquire semantics. If cancellable acquire semantics are
+explored, that should be via a different type, in a different paper.</p>
+
+<div class="sourceCode" id="cb20"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>| SF | F | N | A | SA |</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>| 7  | 1 | 0 | 0 | 0  |</span></code></pre></div>
+<p>Outcome: Unanimous consent.</p>
 <h1 data-number="10" id="acknowledgements"><span class="header-section-number">10</span> Acknowledgements<a href="#acknowledgements" class="self-link"></a></h1>
 <p>The authors would like to thank the SG1 experts, especially Robert
 Leahy and Ian Petersen, for providing valuable feedback on the gates
